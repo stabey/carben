@@ -24,9 +24,14 @@ The interface follows your system language. Choose **Settings → Language** (�
 | macOS · Apple silicon | `carben-<version>-darwin-arm64.zip` | `Carben.app` |
 | Windows · x64 | `carben-<version>-windows-amd64.zip` | `Carben.exe` |
 
-The Windows desktop app requires the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The default macOS build uses an ad hoc signature and is not notarized.
-
 If you set `CARBEN_DATA` in a terminal, fully quit Carben (including the tray) and launch the app from that same terminal. Double-clicking the app may skip the setting. Check **Settings → Local index and sources → Database** to confirm where the index was created.
+
+### Opening Carben for the first time
+
+Only proceed if you trust the download source and the ZIP’s SHA-256 matches `SHA256SUMS`. If your system reports malware or a damaged file, stop.
+
+- **macOS** · Double-click `Carben.app` in the extracted folder. The app has an ad hoc signature and hasn’t been notarized by Apple. If macOS can’t verify the developer, dismiss the alert, then go to **System Settings → Privacy & Security**. Scroll down to **Security**, click **Open Anyway** next to Carben and confirm. This option is available for about an hour after the blocked attempt. [Apple’s guide](https://support.apple.com/en-us/102445)
+- **Windows** · Double-click `Carben.exe` in the extracted folder. Carben requires the [WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). The executable is unsigned. If Microsoft Defender SmartScreen says “Windows protected your PC,” select **More info → Run anyway** if available. [Smart App Control](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions) or your organization’s policies may block the app without offering this option. Leave security protections enabled.
 
 ## Search, read and resume
 

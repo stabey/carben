@@ -24,9 +24,14 @@
 | macOS · Apple 芯片 | `carben-<版本>-darwin-arm64.zip` | `Carben.app` |
 | Windows · x64 | `carben-<版本>-windows-amd64.zip` | `Carben.exe` |
 
-Windows 桌面版需要 [WebView2 运行时](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)。macOS 默认构建使用临时签名，未经 Apple 公证。
-
 如果只在终端里临时设置了 `CARBEN_DATA`，请完全退出 Carben（包括托盘），再从同一个终端启动应用。双击打开可能不会继承该设置。可在「设置 → 本机索引与来源 → 索引库」核对实际路径。
+
+### 首次打开 Carben
+
+请先确认下载来源可信，且 ZIP 的 SHA-256 与 `SHA256SUMS` 一致。如果系统明确提示存在恶意软件或文件已损坏，请停止操作。
+
+- **macOS** · 在解压后的文件夹中双击 `Carben.app`。应用使用临时签名，未经 Apple 公证。如果系统提示无法验证开发者，先关闭提示，再打开「系统设置 → 隐私与安全」，向下滚动到「安全性」，在 Carben 旁点击「打开」，再选择「仍要打开」。该选项通常在尝试打开后的一小时内可用。[Apple 官方说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+- **Windows** · 在解压后的文件夹中双击 `Carben.exe`。应用需要 [WebView2 运行时](https://developer.microsoft.com/en-us/microsoft-edge/webview2/)，可执行文件未签名。如果 Microsoft Defender SmartScreen 提示「Windows 已保护你的电脑」，可点击「更多信息」，再选择「仍要运行」。如果没有此选项，可能是 [智能应用控制](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)或组织策略阻止了运行。请保留系统安全防护。
 
 ## 搜索、阅读和恢复
 
