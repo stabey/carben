@@ -1,0 +1,6 @@
+{"type":"message","role":"user","cwd":"/home/demo/search","timestamp":1796202000000,"content":[{"type":"input_text","text":"排查慢查询"}]}
+{"type":"file-history-snapshot","content":"not a message"}
+{"type":"reasoning","timestamp":1796202001000,"content":[{"type":"reasoning_text","text":"检查执行计划"}]}
+{"type":"function_call","timestamp":1796202002000,"name":"Read","arguments":"{\"path\":\"db.go\"}","callId":"read1","providerData":{"model":"demo-code"},"message":{"usage":{"input_tokens":20,"output_tokens":3}}}
+{"type":"function_call_result","callId":"read1","name":"Read","output":{"type":"text","text":"SELECT name FROM notes"},"timestamp":1796202003000,"status":"completed"}
+{"type":"message","role":"assistant","timestamp":1796202004000,"providerData":{"model":"demo-code"},"message":{"usage":{"input_tokens":40,"cache_read_input_tokens":16,"output_tokens":8}},"content":[{"type":"output_text","text":"加一个索引。"}]}

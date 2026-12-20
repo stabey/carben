@@ -1,0 +1,5 @@
+{"role":"user","message":{"content":[{"type":"text","text":"<timestamp>Wednesday, Dec 2, 2026, 2:30 PM (UTC+5:30)</timestamp>\n<user_query>检查索引条件</user_query>"}]}}
+{"role":"assistant","message":{"content":[{"type":"tool_use","id":"c1","name":"Read","input":{"path":"search.go"}}]}}
+{"role":"user","message":{"content":[{"type":"tool_result","tool_use_id":"c1","content":"SELECT * FROM note"}]}}
+{"role":"assistant","message":{"content":[{"type":"text","text":"查询没有过滤条件。"}]}}
+{"type":"turn_ended"}

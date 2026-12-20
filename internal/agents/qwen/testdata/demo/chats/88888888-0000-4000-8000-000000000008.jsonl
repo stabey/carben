@@ -1,0 +1,6 @@
+{"type":"user","timestamp":"2026-12-02T09:00:00Z","cwd":"C:\\Demo Projects\\query","message":{"role":"user","parts":[{"text":"分析测试失败"}]}}
+{"type":"assistant","timestamp":"2026-12-02T09:00:01Z","model":"demo-qwen","message":{"role":"model","parts":[{"thought":true,"text":"查看输出"},{"functionCall":{"id":"q1","name":"run_shell_command","args":{"command":"bun test"}}}]},"usageMetadata":{"promptTokenCount":23,"cachedContentTokenCount":9,"candidatesTokenCount":7,"thoughtsTokenCount":2}}
+{"type":"tool_result","timestamp":"2026-12-02T09:00:02Z","message":{"role":"user","parts":[{"functionResponse":{"id":"q1","name":"run_shell_command","response":{"error":"missing fixture"}}}]}}
+{"type":"assistant","timestamp":"2026-12-02T09:00:03Z","message":{"role":"model","parts":[{"text":"补充缺失的测试样本。"}]}}
+{"type":"system","subtype":"file_history_snapshot","systemPayload":{"text":"skip-sidecar-data"}}
+{"type":"system","subtype":"custom_title","systemPayload":{"customTitle":"修复测试"}}

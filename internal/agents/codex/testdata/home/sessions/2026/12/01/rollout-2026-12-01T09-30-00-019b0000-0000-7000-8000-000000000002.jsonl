@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-01T09:30:00.000Z","type":"session_meta","payload":{"id":"019b0000-0000-7000-8000-000000000002","cwd":"/home/ada/proj","parent_thread_id":"019b0000-0000-7000-8000-000000000001","source":{"subagent":{"other":"guardian"}},"thread_source":"guardian_review"}}
+{"timestamp":"2026-12-01T09:30:01.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"审查通过"}]}}

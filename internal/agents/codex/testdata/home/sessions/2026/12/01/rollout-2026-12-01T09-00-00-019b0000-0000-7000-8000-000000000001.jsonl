@@ -1,0 +1,16 @@
+{"timestamp":"2026-12-01T09:00:00.000Z","type":"session_meta","payload":{"id":"019b0000-0000-7000-8000-000000000001","cwd":"/home/ada/proj","timestamp":"2026-12-01T09:00:00.000Z","cli_version":"0.200.0"}}
+{"timestamp":"2026-12-01T09:00:00.100Z","type":"session_meta","payload":{"id":"parent-should-be-ignored","cwd":"/elsewhere"}}
+{"timestamp":"2026-12-01T09:00:01.000Z","type":"turn_context","payload":{"model":"gpt-test","cwd":"/home/ada/proj"}}
+{"timestamp":"2026-12-01T09:00:01.500Z","type":"response_item","payload":{"type":"message","role":"developer","content":[{"type":"input_text","text":"system rules"}]}}
+{"timestamp":"2026-12-01T09:00:02.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n<cwd>/home/ada/proj</cwd>\n</environment_context>"}]}}
+{"timestamp":"2026-12-01T09:00:02.500Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"索引为什么这么慢"}]}}
+{"timestamp":"2026-12-01T09:00:03.000Z","type":"world_state","payload":{"huge":"snapshot"}}
+{"timestamp":"2026-12-01T09:00:04.000Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"**Checking indexes**"}],"encrypted_content":"xyz"}}
+{"timestamp":"2026-12-01T09:00:05.000Z","type":"response_item","payload":{"type":"function_call","name":"exec_command","arguments":"{\"cmd\":\"sqlite3 db .indexes\"}","call_id":"c1"}}
+{"timestamp":"2026-12-01T09:00:06.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c1","output":[{"type":"input_text","text":"idx_a\nidx_b"}]}}
+{"timestamp":"2026-12-01T09:00:07.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","input":"*** Begin Patch","call_id":"c2"}}
+{"timestamp":"2026-12-01T09:00:08.000Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"c2","output":"Done!"}}
+{"timestamp":"2026-12-01T09:00:08.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":500,"cached_input_tokens":300,"output_tokens":100,"total_tokens":600}}}}
+{"timestamp":"2026-12-01T09:00:09.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":500,"cached_input_tokens":300,"output_tokens":100,"total_tokens":600}}}}
+{"timestamp":"2026-12-01T09:00:10.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"缺了一个索引，已加上。"}]}}
+{"timestamp":"2026-12-01T10:15:00.000Z","type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"input_tokens":1200,"cached_input_tokens":800,"output_tokens":300,"total_tokens":1500}}}}

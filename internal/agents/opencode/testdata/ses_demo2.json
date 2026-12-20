@@ -1,0 +1,11 @@
+{
+  "info":{"id":"ses_demo2","location":{"directory":"/home/demo/sample app"},"title":"批量导出","time":{"created":1796202000000,"updated":1796202004000}},
+  "messages":[
+    {"type":"user","text":"排查导出故障","time":{"created":1796202000000}},
+    {"type":"assistant","model":{"id":"demo-two"},"tokens":{"input":14,"output":7,"reasoning":2,"cache":{"read":4,"write":2}},"time":{"created":1796202001000},"content":[
+      {"type":"reasoning","text":"检查路径"},
+      {"type":"tool","name":"read","id":"o2","state":{"status":"completed","input":{"filePath":"export.go"},"content":[{"type":"text","text":"missing parent directory"},{"type":"file","url":"skip-file-data"}]}},
+      {"type":"text","text":"先创建输出目录。"}
+    ]}
+  ]
+}

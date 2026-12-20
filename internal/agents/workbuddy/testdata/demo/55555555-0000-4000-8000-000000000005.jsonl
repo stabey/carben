@@ -1,0 +1,4 @@
+{"type":"message","role":"user","timestamp":1796202000000,"cwd":"C:\\Demo Projects\\notes","content":[{"type":"input_text","text":"整理周报"}]}
+{"type":"function_call","name":"Read","arguments":{"path":"notes.md"},"callId":"call1","timestamp":1796202001000}
+{"type":"function_call_result","callId":"call1","output":[{"type":"text","text":"not found"}],"timestamp":1796202002000,"status":"failed"}
+{"type":"message","role":"assistant","timestamp":1796202003000,"content":"请先创建笔记。","providerData":{"requestModelName":"demo-office"}}

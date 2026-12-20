@@ -1,0 +1,10 @@
+{
+  "info":{"id":"ses_demo1","directory":"/home/demo/search","title":"分页查询","time":{"created":1796202000000,"updated":1796202003000}},
+  "messages":[
+    {"info":{"role":"user","time":{"created":1796202000000}},"parts":[{"type":"text","text":"检查分页游标"}]},
+    {"info":{"role":"assistant","modelID":"demo-one","tokens":{"input":14,"output":7,"reasoning":2,"cache":{"read":4,"write":2}},"time":{"created":1796202001000}},"parts":[
+      {"type":"tool","tool":"read","callID":"o1","state":{"status":"completed","input":{"filePath":"query.sql"},"output":"SELECT id FROM note"}},
+      {"type":"text","text":"改为按 ID 分页。"},{"type":"file","url":"skip-file-data"}
+    ]}
+  ]
+}

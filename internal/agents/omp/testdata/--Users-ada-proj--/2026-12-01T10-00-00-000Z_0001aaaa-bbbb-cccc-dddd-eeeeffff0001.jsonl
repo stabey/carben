@@ -1,0 +1,12 @@
+{"type":"title","v":1,"title":"修复同步插件","updatedAt":"2026-12-01T10:05:00.000Z","pad":"          "}
+{"type":"session","version":3,"id":"0001aaaa-bbbb-cccc-dddd-eeeeffff0001","timestamp":"2026-12-01T10:00:00.000Z","cwd":"/Users/ada/proj","title":"","parentSession":"0000parent"}
+{"type":"model_change","id":"a1","parentId":null,"timestamp":"2026-12-01T10:00:01.000Z","model":"x/y"}
+{"type":"message","id":"m1","parentId":"a1","timestamp":"2026-12-01T10:00:02.000Z","message":{"role":"user","content":[{"type":"text","text":"为什么同步插件会丢数据？"}]}}
+{"type":"message","id":"m2","parentId":"m1","timestamp":"2026-12-01T10:00:05.000Z","message":{"role":"assistant","model":"test-model","usage":{"input":100,"output":20,"cacheRead":50,"cacheWrite":0},"content":[{"type":"thinking","thinking":"先看日志"},{"type":"text","text":"我先读一下代码。"},{"type":"toolCall","id":"c1","name":"read","arguments":{"path":"sync.go"}}]}}
+{"type":"message","id":"m3","parentId":"m2","timestamp":"2026-12-01T10:00:06.000Z","message":{"role":"toolResult","toolCallId":"c1","toolName":"read","isError":false,"content":[{"type":"text","text":"package sync"}]}}
+{"type":"credential_pin","id":"p1","parentId":"m3","timestamp":"2026-12-01T10:00:07.000Z","provider":"x","hash":"SECRET-HASH"}
+{"type":"model_usage","id":"u1","parentId":"m3","timestamp":"2026-12-01T10:00:08.000Z","model":"bg","purpose":"title","usage":{"input":999,"output":999}}
+{"type":"title_change","id":"t1","parentId":"m3","timestamp":"2026-12-01T10:00:09.000Z","title":"旧标题"}
+{"type":"compaction","id":"k1","parentId":"m3","timestamp":"2026-12-01T10:01:00.000Z","summary":"之前讨论了同步插件"}
+this line is not json
+{"type":"message","id":"m4","parentId":"k1","timestamp":"2026-12-01T10:02:00.000Z","message":{"role":"assistant","usage":{"input":10,"output":5},"content":"改好了"}}

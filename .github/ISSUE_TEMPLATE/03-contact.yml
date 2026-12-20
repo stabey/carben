@@ -1,0 +1,16 @@
+name: Request a private contact · 询问私下联系方式
+description: Only ask how to reach a maintainer. 仅询问联系渠道，勿提供问题详情。
+title: "Request a private contact channel"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is not a private report.** Read the [security policy](https://github.com/stabey/carben/security/policy) first. Keep the title unchanged. Do not post any details or attachments here or in comments.
+        **此处并非私密渠道。** 请先阅读[安全报告说明](https://github.com/stabey/carben/security/policy)。请保留默认标题，勿在此处或评论中添加详情或附件。
+  - type: checkboxes
+    id: request
+    attributes:
+      label: Contact request · 联系请求
+      options:
+        - label: Please tell me how to contact a maintainer privately. 请告知如何私下联系维护者。
+          required: true

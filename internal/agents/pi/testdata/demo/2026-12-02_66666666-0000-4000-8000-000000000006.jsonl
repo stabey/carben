@@ -1,0 +1,5 @@
+{"type":"session","id":"66666666-0000-4000-8000-000000000006","version":3,"timestamp":"2026-12-02T09:00:00Z","cwd":"/home/demo/web"}
+{"type":"message","id":"a","timestamp":"2026-12-02T09:00:01Z","message":{"role":"user","content":"检查布局"}}
+{"type":"message","id":"b","parentId":"a","timestamp":"2026-12-02T09:00:02Z","message":{"role":"assistant","model":"demo-pi","content":[{"type":"toolCall","id":"tool1","name":"read","arguments":{"path":"site.css"}}],"usage":{"input":15,"output":4,"cacheRead":2}}}
+{"type":"message","id":"c","parentId":"b","timestamp":"2026-12-02T09:00:03Z","message":{"role":"toolResult","toolCallId":"tool1","toolName":"read","content":[{"type":"text","text":"body {}"}]}}
+{"type":"session_info","name":"页面宽度","id":"d","parentId":"c","timestamp":"2026-12-02T09:00:04Z"}

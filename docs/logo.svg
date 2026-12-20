@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 672 672" width="1024" height="1024">
+  <title>Carben · 复写本</title>
+  <!-- Render at 1024 × 1024 for resources/icon.png. -->
+  <defs>
+    <linearGradient id="paper" x2=".35" y2="1">
+      <stop stop-color="#fff8eb"/>
+      <stop offset=".58" stop-color="#f9eedc"/>
+      <stop offset="1" stop-color="#edddc5"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".25" y2="1">
+      <stop stop-color="#fffdf6"/>
+      <stop offset=".45" stop-color="#f5e9d5"/>
+      <stop offset="1" stop-color="#c9b89e"/>
+    </linearGradient>
+    <linearGradient id="carbon" x2=".7" y2="1">
+      <stop stop-color="#171616"/>
+      <stop offset=".82" stop-color="#262321"/>
+      <stop offset="1" stop-color="#383432"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".22" y2="1">
+      <stop stop-color="#d82c13"/>
+      <stop offset="1" stop-color="#f24725"/>
+    </linearGradient>
+    <linearGradient id="curl" gradientUnits="userSpaceOnUse" x1="399" y1="386" x2="443" y2="433">
+      <stop stop-color="#bba588"/>
+      <stop offset=".28" stop-color="#e8d5bc"/>
+      <stop offset=".66" stop-color="#fffaf1"/>
+      <stop offset=".92" stop-color="#f9edd9"/>
+      <stop offset="1" stop-color="#cbb79b"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="crease" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <path id="sheet" d="M148 0H352C454 0 500 46 500 148V352C500 454 454 500 352 500H148C46 500 0 454 0 352V148C0 46 46 0 148 0Z"/>
+    <path id="page" d="M148 0H352C454 0 500 46 500 148V315C500 349 494 365 468 390L389 468C365 492 348 498 308 498H148C46 498 0 452 0 350V148C0 46 46 0 148 0Z"/>
+    <path id="fold" d="M317 498C362 495 371 475 386 415C395 379 408 363 443 362C475 361 491 359 497 343C493 364 484 375 468 390L389 468C367 490 351 497 317 498Z"/>
+  </defs>
+  <g transform="translate(66 65)">
+    <!-- Backing page and carbon sheet. -->
+    <g transform="translate(29 39) rotate(3 250 250)">
+      <use xlink:href="#sheet" y="7" fill="#332214" opacity=".27" filter="url(#shadow)"/>
+      <use xlink:href="#sheet" fill="url(#paper)" stroke="#cfbda4" stroke-width="2"/>
+    </g>
+    <g transform="translate(17 22) rotate(1.6 250 250)">
+      <use xlink:href="#sheet" y="5" fill="#402b1b" opacity=".58" filter="url(#crease)"/>
+      <use xlink:href="#sheet" fill="url(#carbon)" stroke="#1e1c1c" stroke-width="2"/>
+      <rect x="325" y="399" width="129" height="37" rx="18.5" fill="#d84225"/>
+    </g>
+    <use xlink:href="#page" y="10" fill="#100907" opacity=".7" filter="url(#shadow)"/>
+    <use xlink:href="#page" y="3" fill="#2a190d" opacity=".45" filter="url(#crease)"/>
+    <use xlink:href="#page" fill="url(#paper)" stroke="url(#edge)" stroke-width="2.5"/>
+    <!-- 本: leave a strip of paper either side of the vermilion stroke. -->
+    <g fill="none" stroke="#211f1e" stroke-width="55" stroke-linecap="round">
+      <path d="M112 177H393M252 75V265M252 187Q215 280 105 340M252 187Q289 280 399 340"/>
+    </g>
+    <path fill="#211f1e" d="M224.5 260H279.5V329H224.5ZM224.5 414H279.5V439A27.5 27.5 0 0 1 224.5 439Z"/>
+    <rect x="167" y="348" width="170" height="48" rx="24" fill="url(#red)" stroke="#ce361d" stroke-width="1.5"/>
+    <!-- Turned corner and the transferred mark underneath. -->
+    <use xlink:href="#fold" x="-5" y="-4" fill="#704421" opacity=".18" filter="url(#shadow)"/>
+    <use xlink:href="#fold" fill="url(#curl)"/>
+    <path d="M317 498C362 495 371 475 386 415C395 379 408 363 443 362C475 361 491 359 497 343" fill="none" stroke="#fff9ec" stroke-width="2"/>
+  </g>
+</svg>
