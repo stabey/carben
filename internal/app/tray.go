@@ -80,6 +80,7 @@ type Desktop struct {
 	uiState      string
 	summary      traySummary
 	stopped      bool
+	quitting     bool // main thread, shared by both window close handlers
 }
 
 // NewDesktop returns a Desktop service bound to lib and nodes.
@@ -226,6 +227,12 @@ func SetupDesktop(d *Desktop, mainWin *mygo.Window, makeMain func() *mygo.Window
 	d.tray = tray
 	d.mu.Unlock()
 
+	mygo.App.OnBeforeQuit(func(*mygo.QuitEvent) { d.quitting = true })
+	mygo.App.OnQuitCanceled(func() { d.quitting = false })
+	if runtime.GOOS == "windows" {
+		mainWin.OnReadyToShow(func() { d.newPanel(true) })
+	}
+
 	if runtime.GOOS == "linux" {
 		tray.SetMenu(d.buildMenu(d.currentSummary()))
 		tray.OnClick(func() { ToggleTray(d) })
@@ -352,15 +359,28 @@ func OnMainClosed(d *Desktop, win *mygo.Window) {
 // it is already open.
 func ToggleTray(d *Desktop) {
 	d.mu.Lock()
-	if d.panel != nil {
-		p := d.panel
-		d.mu.Unlock()
-		p.Close()
-		return
-	}
-	tray := d.tray
+	p := d.panel
 	d.mu.Unlock()
-	if tray == nil {
+	if p == nil {
+		d.newPanel(false)
+	} else if p.IsVisible() {
+		p.Close()
+	} else {
+		// Recompute the tray anchor: the icon may have moved since preload.
+		p.SetSize(panelWidth, panelHeight)
+		p.Show()
+		p.Focus()
+	}
+}
+
+const panelWidth, panelHeight = 368, 492
+
+// Called on the UI thread, either after the main page loads or by an early click.
+func (d *Desktop) newPanel(hidden bool) {
+	d.mu.Lock()
+	tray, existing := d.tray, d.panel
+	d.mu.Unlock()
+	if tray == nil || existing != nil {
 		return
 	}
 
@@ -368,16 +388,27 @@ func ToggleTray(d *Desktop) {
 		Tray:            tray,
 		Placement:       mygo.PlacementBottom,
 		Gap:             8,
-		Width:           368,
-		Height:          492,
+		Width:           panelWidth,
+		Height:          panelHeight,
+		Hidden:          hidden,
 		Focusable:       true,
 		Shadow:          true,
 		Popover:         runtime.GOOS == "darwin",
 		BackgroundColor: "light-dark(#faf9f7, #141517)",
 		URL:             "/?tray=1",
 	})
+	if runtime.GOOS == "windows" {
+		win.OnClose(func(e *mygo.CloseEvent) {
+			if !d.quitting {
+				e.PreventDefault()
+				win.Hide()
+			}
+		})
+	}
 	win.OnReadyToShow(func() {
-		win.Focus()
+		if win.IsVisible() {
+			win.Focus()
+		}
 	})
 	d.mu.Lock()
 	d.panel = win
@@ -401,7 +432,7 @@ func HasTray(d *Desktop) bool {
 // ShouldHideOnClose reports without blocking whether closing the main window
 // should hide it to the tray.
 func ShouldHideOnClose(d *Desktop) bool {
-	return HasTray(d) && d.nodes.keepInTrayNow()
+	return !d.quitting && HasTray(d) && d.nodes.keepInTrayNow()
 }
 
 // DestroyTray removes the system tray icon during app shutdown.
@@ -418,7 +449,7 @@ func DestroyTray(d *Desktop) {
 	d.panel = nil
 	d.mu.Unlock()
 	if panel != nil {
-		panel.Close()
+		panel.Destroy()
 	}
 	if tray != nil {
 		tray.Destroy()

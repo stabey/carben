@@ -74,7 +74,6 @@ export function TrayApp() {
 
   const searchRef = useRef<HTMLInputElement>(null);
   const copyTimer = useRef<number | null>(null);
-  const dirtyWhileHidden = useRef(false);
 
   const platform = status?.platform ?? (isMyGo() ? runtime().platform : "");
   const isMac = platform === "darwin";
@@ -103,17 +102,24 @@ export function TrayApp() {
     const offUpdated = events.indexUpdated.on(setStatus);
     const offChanged = events.libraryChanged.on((s) => {
       setStatus(s);
-      if (document.hidden) {
-        dirtyWhileHidden.current = true;
-      } else {
-        setVersion((v) => v + 1);
-      }
+      if (!document.hidden) setVersion((v) => v + 1);
     });
     const onVisibility = () => {
-      if (!document.hidden && dirtyWhileHidden.current) {
-        dirtyWhileHidden.current = false;
+      if (!document.hidden) {
+        // Show cached rows immediately, then catch up on indexing and day changes.
         setVersion((v) => v + 1);
+        searchRef.current?.focus();
+        return;
       }
+      setInput("");
+      setQuery("");
+      setComposing(false);
+      setAgentFilter("");
+      setHostFilter("");
+      setResults(null);
+      setActiveIdx(0);
+      setCopiedId(null);
+      document.querySelector(".tray-list")?.scrollTo(0, 0);
     };
     document.addEventListener("visibilitychange", onVisibility);
     const offNodes = events.nodesChanged.on(setNodes);

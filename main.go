@@ -9,7 +9,6 @@ import (
 	"runtime"
 	"runtime/debug"
 	"sync"
-	"sync/atomic"
 
 	"github.com/egoist/mygo"
 
@@ -49,9 +48,6 @@ func main() {
 		}
 	}
 
-	var quitting atomic.Bool
-	mygo.App.OnBeforeQuit(func(*mygo.QuitEvent) { quitting.Store(true) })
-	mygo.App.OnQuitCanceled(func() { quitting.Store(false) })
 	mygo.App.OnWillQuit(func(*mygo.QuitEvent) { app.DestroyTray(desktop) })
 	mygo.App.OnSecondInstance(func([]string, string) { app.ShowMain(desktop) })
 	mygo.App.OnActivate(func(bool) { app.ShowMain(desktop) })
@@ -96,7 +92,7 @@ func main() {
 			}
 			win := mygo.NewWindow(opts)
 			win.OnClose(func(e *mygo.CloseEvent) {
-				if !quitting.Load() && !app.IsReleasingMain(desktop, win) && app.ShouldHideOnClose(desktop) {
+				if !app.IsReleasingMain(desktop, win) && app.ShouldHideOnClose(desktop) {
 					e.PreventDefault()
 					win.Hide()
 					app.OnMainHidden(desktop, win)
